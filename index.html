@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AC1</title>
+    <link rel="icon" type="image/x-icon" href="Logo_last.png" />
+    <!-- Bootstrap CSS -->
+    <link href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+    <style>
+        .container {
+            max-width: 1500px;
+            /* margin: 1rem 2rem; */
+            padding: 1rem 2rem;
+            background: #fff;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            width: 90%;
+        }
+        h2{
+            font-family: Comic Sans MS;
+        }
+    </style>
+</head>
+
+
+<body>
+    <header class="header">
+        <img src="./logo/Logo.png" alt="Logo" class="logo" />
+        <img src="./logo/header.png" alt="Header" class="header-image" />
+    </header>
+    
+    <h1 class="text-center mt-2">Using Pygame to create a Virtual Art Gallery</h1>
+    <div class="container mt-3">
+        <p>
+            We’ve learned how to draw shapes, move them, and manage multiple shapes using classes. That’s the foundation of almost every game and interactive app!
+<BR></BR>Today, we’re going to take things a step further by learning how to work with images.
+
+        </p>
+    <h2 style="text-align: center;color: rgb(233, 101, 25)"><u>What are we building today?</u></h2>
+    
+    <p>
+        We'll be using Pygame to create a <b style="color: blueviolet;">Virtual Art Gallery!</b> In this application, it will display a background and a randomly selected artwork from a list, and every time the user clicks on the screen, the displayed artwork will change randomly.
+<br><img width="40%" src="./images/Image_1.gif" alt="">
+
+
+
+<br><br><b>Step 1: Download the template and open it in Visual Studio Code.
+<br><br>Step 2: Create a new file and name it main.py</b>
+<br><img width="30%" src="./images/Image_2.png" alt="">
+<br><img width="40%" src="./images/Image_3.png" alt="">
+<br><br><b>Step 3: Import pygame</b>
+<br>Let’s import the modules we need for this application:
+
+    </p>
+    <ul style="font-size: 1.4rem;">
+        <li><b style="color: blueviolet;">pygame</b>, and</li>
+        <li><b style="color: blueviolet;">random</b></li>
+    </ul>
+    <img width="30%" src="./images/Image_4.png" alt="">
+    <p>
+        <br><b>Step 4: Initialize Pygame</b>
+<br>Before we start using Pygame functions, we need to initialize all its modules(for images, sounds, events, etc.). And for that, we will use <b style="color: blueviolet;">pygame.init()</b>
+<br><img width="40%" src="./images/Image_5.png" alt="">
+
+<br><br><b>Step 5: Creating a Screen and Adding a Title</b>
+<br><b>Setting the width and height of the window</b>
+<br>We need a window to display.
+<br>Let's define the <b>width</b> and <b>height</b> of our window first:
+<br><img width="30%" src="./images/Image_6.png" alt="">
+<br><br>We will use <b style="color: blueviolet;">pygame.display.set_mode()</b> to create the window. Let’s create the window and store it in a variable <b>screen</b>.
+<br><br><img width="40%" src="./images/Image_7.png" alt="">
+
+
+<br><br>The <b>screen</b> variable holds our game window, which is where everything will be displayed.
+<br><br><b>Adding a title to the window</b>
+<br>Next, let’s give a title to the game window and for that we will use <b style="color: blueviolet;">pygame.display.set_caption()</b>.
+
+<br><br><img width="40%" src="./images/Image_8.png" alt="">
+
+<br><br><b>Step 6: Creating an Infinite Loop</b>
+<br>We will create a variable <b>running</b> and set it to <b>True</b>. This variable controls whether our screen remains open.
+<br><img width="40%" src="./images/Image_9.png" alt="">
+<br><br>Let’s create a loop to keep the window open.
+<br><br><img width="40%" src="./images/Image_10.png" alt="">
+
+
+<br><br><b>Step 7: Handling User Actions (Events)</b>
+
+    </p>
+
+<p>
+    <b style="color: blueviolet;">Getting all events</b>
+
+<br>Let’s use <b>pygame.event.get()</b> to fetch all events and then loop through these using a <b>for</b> loop.
+<br><img width="40%" src="./images/Image_11.png" alt="">
+<br>
+<p>
+    <b style="color: blueviolet;">Closing the window </b>
+<br>Inside the for loop, we will check if the <b>event.type</b> is <b>pygame.QUIT</b>, and if it is, we will change <b>running</b> to <b>False</b>.
+<br><img width="40%" src="./images/Image_14.png" alt="">
+
+
+
+
+<br><br>Outside the while loop, we will use <b style="color: blueviolet;">pygame.quit()</b> to shut down Pygame and release system resources when the game exits.
+
+<br><img width="40%" src="./images/Image_15.png" alt="">
+
+
+<br><br><b>Step 8: Loading an Image</b>
+<br>Now, let’s add a background image to our game.
+<br>To display an image, we need to load it first, and to load the image we use <b style="color: blueviolet;">pygame.image.load()</b>
+<br><b style="color: blueviolet;">pygame.image.load(‘path_of_image’):</b> It loads the image into pygame so that it can be displayed on the screen.
+<br><img width="40%" src="./images/Image_16.png" alt="">
+
+
+
+
+
+<p>
+   <br><b> Step 9: Display the image</b>
+<br>To display images, we can use the <b style="color: blueviolet;">screen.blit()</b>
+<br><b style="color: blueviolet;">screen.blit(image, (x,y)):</b> This function is used to draw images on the screen.
+</p>
+<ul style="font-size: 1.4rem;">
+    <li><b>image:</b> The image loaded using pygame.image.load()</li>
+    <li><b>(x,y):</b> The position where you wish to draw.</li>
+</ul>
+<p>
+    <b style="color: red;">Note:</b> When you place an image, the (x,y) coordinates refer to the top-left corner of that image.
+<br>The image we have is of size 800x600, so for it to cover the entire window, we will pass (0,0) in screen.blit()
+<br><b style="color: blueviolet;">Where to add screen.blit() to display the background?</b>
+<br>Since we’re using an image as a background, we want it to appear in every frame, just like we earlier used <b>screen.fill()</b> to clear the screen with a solid color. But unlike <b>screen.fill()</b>, which simply wipes the screen with one color, <b>screen.blit()</b> lets us fill it with an actual image. To make sure the background stays visible and clears any previous content (like old images or shapes), we need to place this line inside the while loop.
+<br><img width="40%" src="Image_15.png" alt="">
+<br><br><b>Output:</b>
+<br><img width="40%" src="Image_16.png" alt="">
+</p>
+
+<p>
+    <b>Step 10: Updating the Display</b>
+    <br>Even after using the screen.blit() we cannot see the image. Do you know why?
+<br>Because simply using screen.blit() to draw an image does not show it on the screen, we need to call <b style="color: blueviolet;">pygame.display.update()</b> to refresh the screen to make changes visible.
+<br>Let’s add pygame.display.update() inside the loop to update the display in every frame.
+<br><img width="40%" src="Image_17.png" alt="">
+<br><br><b>Output:</b>
+<br><img width="40%" src="Image_18.png" alt="">
+</p>
+<p>
+    <br><b>Step 11: Loading Multiple Images and Selecting Using random.choice()
+<br>Loading multiple images</b>
+<br>Now that we have learned how to load and display a single image, let’s see how we can load multiple images and display one randomly.
+<br>Let’s begin by loading multiple images into a list:
+<br><img width="40%" src="Image_19.png" alt="">
+<br>Instead of storing each image separately in different variables, we store them in a list.
+<br>This allows us to access any image easily using an index or by selecting one randomly.
+
+<br><b>Selecting an image using random.choice()</b>
+<br>To pick one image randomly from the list, we will use <b>random.choice()</b>, pass the <b>images</b> list to it. We will store the randomly selected image in the variable <b>image</b>.
+<br><img width="50%" src="Image_20.png" alt="">
+
+
+
+
+
+
+
+<br><br><b>Step 12: Displaying a Randomly Selected Image </b>
+<br>Now, let’s add code to display a random image at the beginning.
+<br>To draw the selected image, we’ll use <b>screen.blit(image, (215,143))</b>
+<br>Here, <b>image</b> holds the randomly selected image, and <b>(215, 143)</b> refers to the top-left corner of that image.
+<br><b style="color: red;">But why (215,143)?</b>
+<br>We are choosing these coordinates intentionally so that the image appears centered.
+<br><b style="color: blueviolet;">Where should we place the code to display the selected image?</b>
+<br>To ensure the selected image appears correctly and updates as expected, screen.blit(image, (215,143)) must be placed within the main game loop, after drawing the background, and before calling pygame.display.update().
+
+<br><img width="50%" src="Image_21.png" alt="">
+<br>Let’s run the code and check the output.
+
+
+
+<br><b>Output:</b>
+<br><img width="50%" src="Image_22.png" alt="">
+
+<br><br><b>Step 13: Changing the Image When Clicking the Mouse</b>
+<br>Now, let’s add interactivity! We will change the image whenever the mouse button is clicked.
+<br>We will modify our event loop to check for <b style="color: blueviolet;">pygame.MOUSEBUTTONDOWN</b> and then when it occurs we will update the <b>image</b> variable.
+<br><b style="color: blueviolet;">pygame.MOUSEBUTTONDOWN</b> detects when the mouse button is pressed.
+<br>Let’s write code inside the for loop to check for <b>pygame.MOUSEBUTTONDOWN</b> event and update the <b>image</b> variable randomly to a different image using random.choice().
+
+<br><img width="60%" src="Image_23.png" alt="">
+</p>
+
+
+    </div>
+
+        <!-- Modals -->
+        
+        
+        
+
+     <script src="https://code.jquery.com/jquery-3.5.1.min.js"></script>
+        <script src="https://cdn.jsdelivr.net/npm/popper.js@1.16.1/dist/umd/popper.min.js"></script>
+        <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+</body>
+
+</html>
